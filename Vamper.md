@@ -1,14 +1,16 @@
 ## Description
 
-You can use Vamper to automatically update the version numbers in any project text file that you wish.  Vamper specifically supports .NET version numbers of the form:
+You can use Vamper to automatically update the version numbers in any project text file that you wish.  Typically, Vampers searches for something that looks like a version number in your source code and replaces it with an updated version number that it increments automatically.
+
+Vamper only supports .NET version numbers of the form:
 
     <Major>.<Minor>.<Build>.<Revision>
 
-A <Major> increment implies new functionality and breaking changes, a <Minor> increment implies new functionality, a <Build>.<Revision> update implies bug fixes.
+A `Major` increment implies new functionality and breaking changes, a `Minor` increment implies new functionality, a `Build`.`Revision` update implies bug fixes.
 
-<Build> is based on the current date, but in a format call a *J-Date*.  However, because the <Build> value must fit in 16-bits, of which the maximum value is 65535, it is not possible to use the full year value.  Hence we record the <StartYear> for the project. The value 1 represents the <StartYear> and increments by one for every subsequent calendar year after that.   Example: for a project with a <StartYear> of 2014, and build on the date 2014-08-23 will have a <Build> number of 10823.  On 2015-01-01 the build number will be 20101.  And so on.
+`Build` is based on the current date, but in a format call a *J-Date*.  However, because the `Build` value must fit in 16-bits, of which the maximum value is 65535, it is not possible to use the full year value.  Hence we record the `StartYear` for the project. The value 1 represents the `StartYear` and increments by one for every subsequent calendar year after that.   Example: for a project with a `StartYear` of 2014, and build on the date 2014-08-23 will have a `Build` number of 10823.  On 2015-01-01 the build number will be 20101.  And so on.
 
-<Revision> supports multiple builds on the same day.  The first build of the day starts at <Revision> 1 and increments by 1 for each subsequent build.
+`Revision` supports multiple builds on the same day.  The first build of the day starts at `Revision` 1 and increments by 1 for each subsequent build.
 
 Vamper works as follows:
 
@@ -38,7 +40,7 @@ A default version file looks like:
 </Version>
 ```
 
-After running `Vamper` once <Build> is replaced with the J-Date value described above.
+After running `Vamper` the first time `Build` is replaced with the J-Date value described above.
 
 ## `.version.config` file
 
