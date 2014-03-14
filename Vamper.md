@@ -44,8 +44,8 @@ After running `Vamper` once <Build> is replaced with the J-Date value described 
 
 Within the .version.config file the following properties are available as part of the replace strings in addition to any named regular expression groups:
 
-${Major} 
-${Minor}
-${Build}
-${Revision}
-${StartYear}
+- ${Major} 
+- ${Minor}
+- ${Build}
+- ${Revision}
+- ${StartYear}
