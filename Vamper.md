@@ -8,7 +8,9 @@ Vamper only supports .NET version numbers of the form:
 
 A `Major` increment implies new functionality and breaking changes, a `Minor` increment implies new functionality, a `Build`.`Revision` update implies bug fixes.
 
-`Build` is based on the current date, but in a format call a *J-Date*.  However, because the `Build` value must fit in 16-bits, of which the maximum value is 65535, it is not possible to use the full year value.  Hence we record the `StartYear` for the project. The value 1 represents the `StartYear` and increments by one for every subsequent calendar year after that.   Example: for a project with a `StartYear` of 2014, and build on the date 2014-08-23 will have a `Build` number of 10823.  On 2015-01-01 the build number will be 20101.  And so on.
+`Build` is based on the current date, but in a format call a *J-Date*.  However, because the `Build` value must fit in 16-bits, of which the maximum value is 65535, it is not possible to use the full year value.  Hence we record the `StartYear` for the project. The value 1 represents the `StartYear` and increments by one for every subsequent calendar year after that.   
+
+> Example: for a project with a `StartYear` of 2014, and build on the date 2014-08-23 will have a `Build` number of 10823.  On 2015-01-01 the build number will be 20101.  And so on.
 
 `Revision` supports multiple builds on the same day.  The first build of the day starts at `Revision` 1 and increments by 1 for each subsequent build.
 
@@ -16,8 +18,8 @@ Vamper works as follows:
 
 1. Running the tool reads in a `.version` file with the current project version number and a list of files to be updated, relative to the location of the `.version` file.
 2. Vamper reads in a `.version.config` file containing rules for different file extensions.  The rules can be search/replace based on a regular expression or just file contents to place in the file.
-3. Vamper updates the Build and Revision numbers
-4. For each file, vamper opens it, applies the appropriate rule from the .version.config file and then *overwrites the original file*.
+3. Vamper updates the `Build` or increments the `Revision` number.
+4. For each file, Vamper opens it, applies the appropriate rule from the `.version.config` file and then *overwrites the original file*.
 
 After running Vamper the newly versioned files should be checked in to version control.
 
