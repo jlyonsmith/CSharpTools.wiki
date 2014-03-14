@@ -1,6 +1,6 @@
 ## Deployment to HomeBrew
 
-To deploy the tools to [HomeBrew](http://homebrew.com) I use the following sequence to build and deploy the binary:
+To deploy the tools to [HomeBrew](http://brew.sh) I use the following sequence to build and deploy the binary:
 
     xbuild /property:Configuration=Release
     make clean
