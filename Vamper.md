@@ -40,6 +40,10 @@ A default version file looks like:
 
 After running `Vamper` once <Build> is replaced with the J-Date value described above.
 
+## `.version.config` file
+
+If you create a `.version` file then run Vamper with a `-u` option it will automatically create a default `.version.config` file.  The format should be self explanatory.  It requires knowledge of [Regular Expressions](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx).
+
 ## Properties
 
 Within the .version.config file the following properties are available as part of the replace strings in addition to any named regular expression groups:
