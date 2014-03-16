@@ -10,7 +10,7 @@ Vamper currently supports the following build number formats.
 
 This a slight modification to the [Microsoft Version Number Format](http://en.wikipedia.org/wiki/Microsoft_version_numbering), in that the revision does not include hot fix information.
 
-This version number is represented by 64-bits in the bit grouping <16>.<16>.<16>.<16>
+This version number is represented by 64-bits in the bit grouping **16.16.16.16**  Therefore the range of each part is 0 - 65536.
 
 A `Major` increment implies new functionality and breaking changes, a `Minor` increment implies new functionality, a `Build`.`Revision` update implies bug fixes.
 
