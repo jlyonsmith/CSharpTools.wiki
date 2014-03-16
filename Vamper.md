@@ -6,7 +6,7 @@ Vamper currently supports the following build number formats.
 
 ### Microsoft (simple revision) 
 
-**<Major>.<Minor>.<Build>.<Revision>**
+**Major.Minor.Build.Revision**
 
 This a slight modification to the [Microsoft Version Number Format](http://en.wikipedia.org/wiki/Microsoft_version_numbering), in that the revision does not include hot fix information.
 
