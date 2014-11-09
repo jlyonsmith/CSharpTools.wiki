@@ -49,11 +49,14 @@ all: \
 ```
 
 ### `.strings`
-```
-ActualHasMismatchedElements: "The expected collection contains {1} occurrence(s) of <{2}>. The actual collection contains {3} occurrence(s). {0}"
-AreEqualDifferentTypesFailMsg: "Expected:<{1} ({2})>. Actual:<{3} ({4})>. {0}"
-AreEqualFailMsg: "Expected:<{1}>. Actual:<{2}>. {0}"
-AreNotEqualFailMsg: "Expected any value except:<{1}>. Actual:<{2}>. {0}"
-ArgumentArgumentDescription: "Program arguments"
+
+As of `Strapper` version 2.3, the .strings file now uses the [TSON](http://tsonspec.org) format.  This is basically different from the original format in that each line needs to end with a comma (,), and strings do not need to be quoted unless they contain a TSON reserved character.  It also means that strings can span multiple lines.
+
+```tson
+ActualHasMismatchedElements: "The expected collection contains {1} occurrence(s) of <{2}>. The actual collection contains {3} occurrence(s). {0}",
+AreEqualDifferentTypesFailMsg: "Expected:<{1} ({2})>. Actual:<{3} ({4})>. {0}",
+AreEqualFailMsg: "Expected:<{1}>. Actual:<{2}>. {0}",
+AreNotEqualFailMsg: "Expected any value except:<{1}>. Actual:<{2}>. {0}",
+ArgumentArgumentDescription: "Program arguments",
 ArgumentArgumentHint: "<arguments>"
 ```
