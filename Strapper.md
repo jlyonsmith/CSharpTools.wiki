@@ -1,8 +1,7 @@
-Strapper is a tool that you can use to add strongly typed string resource wrappers in your code.  What this means is that if you have strings that contain format substitution field, i.e. {0}, {1}, {2:N}, etc.. a method will be generated containing a parameter for each format field.  This avoids run time errors for missing parameters.  This is a particular problem for error messages if your unit tests do not exercise all error paths. You can end up with crash bugs in your product when trying to display an error message, a horrible situation.
+Strapper is a tool that you can use to add strongly typed string resource wrappers in your code.  What this means is that if you have strings that contain format substitution field, i.e. {0}, {1}, {2:N}, etc.. a method will be generated containing a parameter for each format field.  This avoids run time errors for missing parameters.  This is a particular problem for error messages if your unit tests do not exercise all error paths. You can end up with crash bugs in your product when trying to display an error message; a horrible situation.
 
-To use the tool, assuming you have the `strapper` command installed via [Homebrew](http://brew.sh/):
+To use the tool, assuming you have the `strapper` command installed (usually via [Homebrew](http://brew.sh/)):
 
-1. Add a reference to [ToolBelt](https://github.com/jlyonsmith/ToolBelt) to your project.  This is not strictly required if you don't want to use the [Message](https://github.com/jlyonsmith/ToolBelt/blob/master/ToolBelt/Strings/Message.cs) class for caching strings.
 1. Add `.resx` or `.strings` files to your project containing your string resources.  I recommend you put them in a `Resources` subdirectory.
 1. Create a makefile (or similar) to build your resources:
 
@@ -12,10 +11,10 @@ all: \
 	$(patsubst %.strings,%.resources,$(wildcard *.strings))
 
 %.resources: %.resx
-	/usr/local/bin/strapper $< -i -n:ToolBelt -w:ToolBelt.Message
+	/usr/local/bin/strapper $< -i -n:MyNamespace
 
 %.strings: %.resx
-	/usr/local/bin/strapper $< -i -n:ToolBelt -w:ToolBelt.Message
+	/usr/local/bin/strapper $< -i -n:MyNamespace
 
 ```
 1. Run the makefile as part of your build.
@@ -50,7 +49,7 @@ all: \
 
 ### `.strings`
 
-As of `Strapper` version 2.3, the .strings file now uses the [TSON](http://tsonspec.org) format.  This is basically different from the original format in that each line needs to end with a comma (,), and strings do not need to be quoted unless they contain a TSON reserved character.  It also means that strings can span multiple lines.
+As of `Strapper` version 2.3, the `.strings` file now uses the [TSON](http://tsonspec.org) format.  Each line needs to end with a comma (,), and strings do not need to be quoted unless they contain a TSON reserved character.  It also means that strings can span multiple lines.
 
 ```tson
 ActualHasMismatchedElements: "The expected collection contains {1} occurrence(s) of <{2}>. The actual collection contains {3} occurrence(s). {0}",
